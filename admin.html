@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>لوحة التحكم - Disha_fit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Cairo', sans-serif; background: #f5f5f5; color: #333; }
+        
+        .login-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .login-box {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+        }
+        
+        .login-box h1 {
+            text-align: center;
+            margin-bottom: 0.5rem;
+            color: #667eea;
+            font-size: 2rem;
+        }
+        
+        .login-box p {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: #666;
+        }
+        
+        .login-box input {
+            width: 100%;
+            padding: 0.75rem;
+            margin-bottom: 1rem;
+            border: 1px solid #ddd;
+            border-radius: 0.5rem;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+        }
+        
+        .login-box button {
+            width: 100%;
+            padding: 0.75rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 0.5rem;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .login-box button:hover { background: #764ba2; }
+        
+        #appPage { display: none; }
+        #appPage.active { display: block; }
+        
+        .app-container { min-height: 100vh; background: #f5f5f5; padding: 2rem 1rem; }
+        
+        .container { max-width: 1200px; margin: 0 auto; }
+        
+        header {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        header h1 { color: #667eea; font-size: 1.8rem; }
+        
+        .header-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        button {
+            padding: 0.6rem 1rem;
+            border: none;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary { background: #667eea; color: white; }
+        .btn-primary:hover { background: #764ba2; }
+        
+        .btn-secondary { background: #f0f0f0; color: #333; }
+        .btn-secondary:hover { background: #e0e0e0; }
+        
+        .btn-logout { background: #e74c3c; color: white; }
+        .btn-logout:hover { background: #c0392b; }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 1rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .stat-card h3 { color: #666; margin-bottom: 0.5rem; font-size: 0.9rem; }
+        
+        .number { font-size: 2rem; font-weight: 700; color: #667eea; }
+        
+        .filters {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .filters input,
+        .filters select {
+            padding: 0.6rem;
+            border: 1px solid #ddd;
+            border-radius: 0.5rem;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.9rem;
+        }
+        
+        .filters input { flex: 1; min-width: 200px; }
+        
+        .table-container {
+            background: white;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow-x: auto;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        table th {
+            background: #667eea;
+            color: white;
+            padding: 1rem;
+            text-align: right;
+            font-weight: 600;
+        }
+        
+        table td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        table tbody tr:hover { background: #f9f9f9; }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 0.25rem;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        .status-pending { background: #fff3cd; color: #856404; }
+        .status-processing { background: #d4edda; color: #155724; }
+        .status-cancelled { background: #f8d7da; color: #721c24; }
+        
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .action-buttons button {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.8rem;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal.active { display: flex; }
+        
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+            width: 90%;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0;
+        }
+        
+        .info-section {
+            background: #f9f9f9;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .info-section p {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+        
+        .img-container {
+            margin-bottom: 1.5rem;
+        }
+        
+        .img-container label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+        
+        .img-preview {
+            max-width: 100%;
+            max-height: 300px;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .img-preview:hover { opacity: 0.8; }
+        
+        .modal-actions {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .btn-approve { background: #28a745; color: white; }
+        .btn-approve:hover { background: #218838; }
+        
+        .btn-reject { background: #dc3545; color: white; }
+        .btn-reject:hover { background: #c82333; }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 0.5rem;
+            font-family: 'Cairo', sans-serif;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- LOGIN PAGE -->
+    <div id="loginPage" class="login-container">
+        <div class="login-box">
+            <h1>💪 Disha_fit</h1>
+            <p>لوحة التحكم الإدارية</p>
+            <input type="password" id="passwordInput" placeholder="أدخل كلمة المرور">
+            <button onclick="login()">🔓 دخول</button>
+        </div>
+    </div>
+
+    <!-- APP PAGE -->
+    <div id="appPage" class="app-container">
+        <div class="container">
+            <header>
+                <h1>💪 Disha_fit</h1>
+                <div class="header-actions">
+                    <button class="btn-secondary" onclick="refreshPage()" title="تحديث الصفحة">🔄</button>
+                    <button class="btn-primary" onclick="openPasswordModal()" title="تغيير كلمة المرور">🔐</button>
+                    <button class="btn-logout" onclick="logout()">🚪 خروج</button>
+                </div>
+            </header>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>📊 الطلبات</h3>
+                    <div class="number" id="total">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>⏳ الانتظار</h3>
+                    <div class="number" id="pending">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>✅ مقبول</h3>
+                    <div class="number" id="processing">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>❌ مرفوض</h3>
+                    <div class="number" id="cancelled">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>💰 الإيرادات</h3>
+                    <div class="number" id="revenue">0</div>
+                </div>
+            </div>
+
+            <div class="filters">
+                <input type="text" id="searchInput" placeholder="🔍 ابحث..." onkeyup="filterTable()">
+                <select id="statusFilter" onchange="filterTable()">
+                    <option value="">الكل</option>
+                    <option value="pending">⏳ قيد الانتظار</option>
+                    <option value="processing">✅ مقبول</option>
+                    <option value="cancelled">❌ مرفوض</option>
+                </select>
+                <button class="btn-secondary" onclick="exportToCSV()">📥 تصدير</button>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الاسم</th>
+                            <th>الهاتف</th>
+                            <th>الباقة</th>
+                            <th>السعر</th>
+                            <th>الحالة</th>
+                            <th>إجراءات</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersBody">
+                        <tr><td colspan="6">جاري التحميل...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ORDER DETAILS MODAL -->
+    <div id="orderModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>📋 تفاصيل الطلب</h2>
+                <button onclick="closeOrderModal()" class="close-btn">✕</button>
+            </div>
+            <div id="orderDetails"></div>
+            <div class="modal-actions">
+                <button class="btn-approve" onclick="approveOrder()">✅ قبول</button>
+                <button class="btn-reject" onclick="rejectOrder()">❌ رفض</button>
+                <button class="btn-secondary" onclick="closeOrderModal()">إغلاق</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- IMAGE ZOOM MODAL -->
+    <div id="imageModal" class="modal">
+        <div style="position: relative; display: flex; align-items: center; justify-content: center; width: 100%;">
+            <button onclick="closeImageModal()" class="close-btn" style="position: absolute; top: 1rem; right: 1rem; z-index: 10; background: white; border-radius: 50%; width: 40px; height: 40px;">✕</button>
+            <img id="fullImage" src="" alt="صورة مكبرة" style="max-width: 90%; max-height: 85vh; border-radius: 0.75rem;">
+        </div>
+    </div>
+
+    <!-- PASSWORD CHANGE MODAL -->
+    <div id="passwordModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>🔐 تغيير كلمة المرور</h2>
+                <button onclick="closePasswordModal()" class="close-btn">✕</button>
+            </div>
+            <div class="form-group">
+                <label>كلمة المرور الحالية *</label>
+                <input type="password" id="currentPassword" placeholder="أدخل كلمة المرور الحالية">
+            </div>
+            <div class="form-group">
+                <label>كلمة المرور الجديدة *</label>
+                <input type="password" id="newPassword" placeholder="أدخل كلمة المرور الجديدة">
+            </div>
+            <div class="form-group">
+                <label>تأكيد كلمة المرور الجديدة *</label>
+                <input type="password" id="confirmPassword" placeholder="أدخل تأكيد كلمة المرور">
+            </div>
+            <div class="modal-actions">
+                <button class="btn-primary" onclick="changePassword()">✅ تحديث</button>
+                <button class="btn-secondary" onclick="closePasswordModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:3000/api';
+        console.log('🔗 Admin API_URL:', API_URL);
+        
+        let allOrders = [];
+        let currentOrderId = null;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('📄 Admin page loaded');
+            const logged = sessionStorage.getItem('admin_logged_in');
+            if (logged === 'true') {
+                showApp();
+                loadOrders();
+                loadStats();
+            }
+        });
+
+        function login() {
+            const password = document.getElementById('passwordInput').value;
+            if (!password) {
+                alert('أدخل كلمة المرور');
+                return;
+            }
+
+            console.log('🔐 التحقق من كلمة المرور...');
+            fetch(API_URL + '/auth/verify', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ password })
+            })
+            .then(r => r.json())
+            .then(d => {
+                console.log('✅ Response:', d);
+                if (d.valid) {
+                    sessionStorage.setItem('admin_logged_in', 'true');
+                    showApp();
+                    loadOrders();
+                    loadStats();
+                } else {
+                    alert('كلمة المرور غير صحيحة');
+                }
+            })
+            .catch(e => {
+                console.error('❌ Error:', e);
+                alert('خطأ في الاتصال: ' + e.message);
+            });
+        }
+
+        function showApp() {
+            document.getElementById('loginPage').style.display = 'none';
+            document.getElementById('appPage').classList.add('active');
+        }
+
+        function logout() {
+            if (confirm('هل تريد الخروج؟')) {
+                sessionStorage.removeItem('admin_logged_in');
+                location.reload();
+            }
+        }
+
+        function refreshPage() {
+            loadOrders();
+            loadStats();
+        }
+
+        function loadOrders() {
+            console.log('📦 تحميل الطلبات من:', API_URL + '/orders');
+            fetch(API_URL + '/orders')
+            .then(r => {
+                console.log('📊 Status:', r.status);
+                return r.json();
+            })
+            .then(d => {
+                console.log('✅ البيانات المستقبلة:', d);
+                allOrders = d || [];
+                displayOrders(allOrders);
+            })
+            .catch(e => {
+                console.error('❌ خطأ في جلب الطلبات:', e);
+                document.getElementById('ordersBody').innerHTML = '<tr><td colspan="6">❌ خطأ في تحميل الطلبات</td></tr>';
+            });
+        }
+
+        function displayOrders(orders) {
+            const tbody = document.getElementById('ordersBody');
+            if (!orders || orders.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6">لا توجد طلبات</td></tr>';
+                return;
+            }
+
+            let html = '';
+            for (let order of orders) {
+                const status = order.status || 'pending';
+                let statusLabel = '';
+                let statusClass = '';
+                
+                if (status === 'processing') {
+                    statusLabel = '✅ مقبول';
+                    statusClass = 'status-processing';
+                } else if (status === 'cancelled') {
+                    statusLabel = '❌ مرفوض';
+                    statusClass = 'status-cancelled';
+                } else {
+                    statusLabel = '⏳ قيد الانتظار';
+                    statusClass = 'status-pending';
+                }
+                
+                html += '<tr>';
+                html += '<td>' + order.name + '</td>';
+                html += '<td>' + order.phone + '</td>';
+                html += '<td>' + order.package + '</td>';
+                html += '<td>' + order.price + ' ج.م</td>';
+                html += '<td><span class="status-badge ' + statusClass + '">' + statusLabel + '</span></td>';
+                html += '<td>';
+                html += '<div class="action-buttons">';
+                html += '<button class="btn-primary" onclick="viewOrderDetails(' + order.id + ')">عرض</button>';
+                html += '<button class="btn-logout" onclick="deleteOrder(' + order.id + ')">حذف</button>';
+                html += '</div>';
+                html += '</td>';
+                html += '</tr>';
+            }
+            tbody.innerHTML = html;
+        }
+
+        function viewOrderDetails(id) {
+            const order = allOrders.find(o => o.id === id);
+            if (!order) return;
+
+            currentOrderId = id;
+            
+            let statusLabel = '';
+            if (order.status === 'processing') {
+                statusLabel = '✅ مقبول';
+            } else if (order.status === 'cancelled') {
+                statusLabel = '❌ مرفوض';
+            } else {
+                statusLabel = '⏳ قيد الانتظار';
+            }
+            
+            let html = `
+                <div class="info-section">
+                    <p><strong>👤 الاسم:</strong> ${order.name}</p>
+                    <p><strong>📱 الهاتف:</strong> ${order.phone}</p>
+                    <p><strong>📧 البريد:</strong> ${order.email || 'لم يتم تحديده'}</p>
+                    <p><strong>📦 الباقة:</strong> ${order.package}</p>
+                    <p><strong>💵 السعر:</strong> ${order.price} ج.م</p>
+                </div>
+
+                <div class="info-section">
+                    <p><strong>⚖️ الوزن:</strong> ${order.weight || 'لم يتم تحديده'} كجم</p>
+                    <p><strong>📏 الطول:</strong> ${order.height || 'لم يتم تحديده'} سم</p>
+                    <p><strong>🎯 الهدف:</strong> ${order.goal || 'لم يتم تحديده'}</p>
+                    <p><strong>📊 الحالة:</strong> ${statusLabel}</p>
+                </div>
+            `;
+
+            if (order.work_study_nature || order.training_days || order.diseases_allergies) {
+                html += `
+                    <div class="info-section">
+                        ${order.work_study_nature ? `<p><strong>💼 طبيعة الشغل/الدراسة:</strong> ${order.work_study_nature}</p>` : ''}
+                        ${order.training_days ? `<p><strong>🏋️ عدد أيام التمرين:</strong> ${order.training_days}</p>` : ''}
+                        ${order.diseases_allergies ? `<p><strong>⚕️ أمراض/حساسية:</strong> ${order.diseases_allergies}</p>` : ''}
+                    </div>
+                `;
+            }
+
+            if (order.image_body) {
+                html += `
+                    <div class="img-container">
+                        <label>📸 صورة الجسم</label>
+                        <img src="${order.image_body}" alt="صورة الجسم" class="img-preview" onclick="zoomImage('${order.image_body.replace(/'/g, "\\'")}')">
+                    </div>
+                `;
+            }
+
+            if (order.image_payment) {
+                html += `
+                    <div class="img-container">
+                        <label>🏦 صورة إثبات التحويل</label>
+                        <img src="${order.image_payment}" alt="صورة التحويل" class="img-preview" onclick="zoomImage('${order.image_payment.replace(/'/g, "\\'")}')">
+                    </div>
+                `;
+            }
+
+            if (order.image_inbody) {
+                html += `
+                    <div class="img-container">
+                        <label>📊 صورة تحليل InBody</label>
+                        <img src="${order.image_inbody}" alt="تحليل InBody" class="img-preview" onclick="zoomImage('${order.image_inbody.replace(/'/g, "\\'")}')">
+                    </div>
+                `;
+            }
+
+            document.getElementById('orderDetails').innerHTML = html;
+            document.getElementById('orderModal').classList.add('active');
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').classList.remove('active');
+            currentOrderId = null;
+        }
+
+        function zoomImage(src) {
+            document.getElementById('fullImage').src = src;
+            document.getElementById('imageModal').classList.add('active');
+        }
+
+        function closeImageModal() {
+            document.getElementById('imageModal').classList.remove('active');
+        }
+
+        function approveOrder() {
+            if (!currentOrderId) return;
+            updateStatus(currentOrderId, 'processing');
+        }
+
+        function rejectOrder() {
+            if (!currentOrderId) return;
+            updateStatus(currentOrderId, 'cancelled');
+        }
+
+        function loadStats() {
+            console.log('📊 تحميل الإحصائيات...');
+            fetch(API_URL + '/stats')
+            .then(r => r.json())
+            .then(d => {
+                console.log('✅ الإحصائيات:', d);
+                
+                document.getElementById('total').textContent = d.total || 0;
+                document.getElementById('pending').textContent = d.pending || 0;
+                document.getElementById('processing').textContent = d.processing || 0;
+                document.getElementById('cancelled').textContent = d.cancelled || 0;
+                document.getElementById('revenue').textContent = (d.revenue || 0) + ' ج.م';
+            })
+            .catch(e => console.error('❌ خطأ:', e));
+        }
+
+        function updateStatus(id, status) {
+            console.log('🔄 تحديث الحالة:', status);
+            fetch(API_URL + '/orders/' + id + '/status', {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status })
+            })
+            .then(r => r.json())
+            .then(d => {
+                console.log('✅ تم التحديث:', d);
+                closeOrderModal();
+                loadOrders();
+                loadStats();
+            })
+            .catch(e => {
+                console.error('❌ خطأ:', e);
+                alert('خطأ في تحديث الحالة');
+            });
+        }
+
+        function deleteOrder(id) {
+            if (confirm('حذف هذا الطلب؟')) {
+                fetch(API_URL + '/orders/' + id, { method: 'DELETE' })
+                .then(r => r.json())
+                .then(d => {
+                    console.log('✅ تم الحذف');
+                    loadOrders();
+                    loadStats();
+                })
+                .catch(e => {
+                    console.error('❌ خطأ:', e);
+                    alert('خطأ في الحذف');
+                });
+            }
+        }
+
+        function filterTable() {
+            const search = document.getElementById('searchInput').value.toLowerCase();
+            const statusFilter = document.getElementById('statusFilter').value;
+
+            const filtered = allOrders.filter(o => {
+                const matchSearch = !search || o.name.toLowerCase().includes(search) || o.phone.includes(search);
+                const status = o.status || 'pending';
+                const matchStatus = !statusFilter || status === statusFilter;
+                return matchSearch && matchStatus;
+            });
+
+            displayOrders(filtered);
+        }
+
+        function exportToCSV() {
+            if (!allOrders || allOrders.length === 0) {
+                alert('لا توجد بيانات');
+                return;
+            }
+
+            const headers = ['رقم الطلب', 'الاسم', 'الهاتف', 'البريد الإلكتروني', 'الباقة', 'السعر', 'الهدف', 'الوزن', 'الطول', 'طبيعة الشغل', 'أيام التمرين', 'أمراض/حساسية', 'الحالة', 'التاريخ'];
+            let csv = headers.join(',') + '\n';
+
+            for (let order of allOrders) {
+                let statusText = 'قيد الانتظار';
+                if (order.status === 'processing') statusText = 'مقبول';
+                else if (order.status === 'cancelled') statusText = 'مرفوض';
+                
+                const row = [
+                    order.id || '',
+                    order.name || '',
+                    order.phone || '',
+                    order.email || '',
+                    order.package || '',
+                    order.price || '',
+                    order.goal || '',
+                    order.weight || '',
+                    order.height || '',
+                    order.work_study_nature || '',
+                    order.training_days || '',
+                    order.diseases_allergies || '',
+                    statusText,
+                    order.created_at ? new Date(order.created_at).toLocaleDateString('ar-EG') : ''
+                ];
+                csv += row.map(cell => `"${cell}"`).join(',') + '\n';
+            }
+
+            const link = document.createElement('a');
+            link.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
+            link.download = 'orders_' + new Date().toLocaleDateString('ar-EG') + '.csv';
+            link.click();
+        }
+
+        function openPasswordModal() {
+            document.getElementById('passwordModal').classList.add('active');
+        }
+
+        function closePasswordModal() {
+            document.getElementById('passwordModal').classList.remove('active');
+            document.getElementById('currentPassword').value = '';
+            document.getElementById('newPassword').value = '';
+            document.getElementById('confirmPassword').value = '';
+        }
+
+        function changePassword() {
+            const current = document.getElementById('currentPassword').value;
+            const newPass = document.getElementById('newPassword').value;
+            const confirm = document.getElementById('confirmPassword').value;
+
+            if (!current || !newPass || !confirm) {
+                alert('الرجاء ملء جميع الحقول');
+                return;
+            }
+
+            if (newPass !== confirm) {
+                alert('كلمات المرور الجديدة غير متطابقة');
+                return;
+            }
+
+            if (newPass.length < 6) {
+                alert('كلمة المرور يجب أن تكون 6 أحرف على الأقل');
+                return;
+            }
+
+            fetch(API_URL + '/auth/change-password', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ currentPassword: current, newPassword: newPass })
+            })
+            .then(r => r.json())
+            .then(d => {
+                if (d.success) {
+                    alert('✅ تم تغيير كلمة المرور بنجاح');
+                    closePasswordModal();
+                } else {
+                    alert('❌ خطأ: ' + (d.error || 'فشل تغيير كلمة المرور'));
+                }
+            })
+            .catch(e => alert('خطأ في الاتصال'));
+        }
+    </script>
+</body>
+</html>
